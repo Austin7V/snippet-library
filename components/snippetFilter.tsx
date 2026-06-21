@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Snippet } from "@/lib/services/snippetsService";
+import FavoriteButton from "@/components/FavoriteButton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
@@ -51,10 +52,12 @@ export default function SnippetFilter({ snippets }: SnippetFilterProps) {
         {filteredSnippets.map((snippet) => (
           <li key={snippet.id}>
             <Card>
-              <CardHeader>
+              <CardHeader className="flex flex-row items-start justify-between gap-4">
                 <CardTitle>
                   <Link href={`/snippets/${snippet.id}`}>{snippet.title}</Link>
                 </CardTitle>
+
+                <FavoriteButton snippetId={snippet.id} />
               </CardHeader>
 
               <CardContent className="space-y-4">

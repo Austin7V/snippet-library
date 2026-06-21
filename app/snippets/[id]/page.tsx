@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getSnippetById } from "@/lib/services/snippetsService";
+import FavoriteButton from "@/components/FavoriteButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -45,8 +46,10 @@ export default async function SnippetDetailPage({
       </Button>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-start justify-between gap-4">
           <CardTitle className="text-3xl">{snippet.title}</CardTitle>
+
+          <FavoriteButton snippetId={snippet.id} />
         </CardHeader>
 
         <CardContent className="space-y-6">
