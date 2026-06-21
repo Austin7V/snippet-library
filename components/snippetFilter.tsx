@@ -3,6 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Snippet } from "@/lib/services/snippetsService";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type SnippetFilterProps = {
   snippets: Snippet[];
@@ -22,40 +30,48 @@ export default function SnippetFilter({ snippets }: SnippetFilterProps) {
       : snippets.filter((snippet) => snippet.language === selectedLanguage);
 
   return (
-    <>
-      <label htmlFor="language-filter">Filter by language: </label>
+    <section className="space-y-6">
+      <div className="w-full max-w-xs">
+        <Select value={selectedLanguage} onValueChange={setSelectedLanguage}>
+          <SelectTrigger>
+            <SelectValue placeholder="Filter by language" />
+          </SelectTrigger>
 
-      <select
-        id="language-filter"
-        value={selectedLanguage}
-        onChange={(event) => setSelectedLanguage(event.target.value)}
-      >
-        {languages.map((language) => (
-          <option key={language} value={language}>
-            {language}
-          </option>
-        ))}
-      </select>
+          <SelectContent>
+            {languages.map((language) => (
+              <SelectItem key={language} value={language}>
+                {language}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
 
-      <ul>
+      <ul className="grid gap-4">
         {filteredSnippets.map((snippet) => (
           <li key={snippet.id}>
-            <Link href={`/snippets/${snippet.id}`}>
-              <h3>{snippet.title}</h3>
-            </Link>
+            <Card>
+              <CardHeader>
+                <CardTitle>
+                  <Link href={`/snippets/${snippet.id}`}>{snippet.title}</Link>
+                </CardTitle>
+              </CardHeader>
 
-            <p>
-              <strong>Language:</strong> {snippet.language}
-            </p>
+              <CardContent className="space-y-4">
+                <p className="text-sm text-muted-foreground">
+                  <strong>Language:</strong> {snippet.language}
+                </p>
 
-            <p>{snippet.description}</p>
+                <p>{snippet.description}</p>
 
-            <pre>
-              <code>{snippet.code}</code>
-            </pre>
+                <pre className="overflow-x-auto rounded-md bg-muted p-4 text-sm">
+                  <code>{snippet.code}</code>
+                </pre>
+              </CardContent>
+            </Card>
           </li>
         ))}
       </ul>
-    </>
+    </section>
   );
 }
