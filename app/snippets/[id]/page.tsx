@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getSnippetById } from "@/lib/services/snippetsService";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 type SnippetDetailPageProps = {
   params: Promise<{
@@ -16,27 +18,49 @@ export default async function SnippetDetailPage({
 
   if (!snippet) {
     return (
-      <main>
-        <h2>Snippet not found</h2>
+      <main className="mx-auto max-w-2xl space-y-6 p-8">
+        <Card>
+          <CardHeader>
+            <CardTitle>Snippet not found</CardTitle>
+          </CardHeader>
 
-        <p>No snippet with this ID exists.</p>
+          <CardContent className="space-y-4">
+            <p className="text-muted-foreground">
+              No snippet with this ID exists.
+            </p>
 
-        <Link href="/snippets">Back to all snippets</Link>
+            <Button asChild>
+              <Link href="/snippets">Back to all snippets</Link>
+            </Button>
+          </CardContent>
+        </Card>
       </main>
     );
   }
 
   return (
-    <main>
-      <Link href="/snippets">Back to all snippets</Link>
-      <h2>{snippet.title}</h2>
-      <p>
-        <strong>Language:</strong> {snippet.language}
-      </p>
-      <p>{snippet.description}</p>
-      <pre>
-        <code>{snippet.code}</code>
-      </pre>
+    <main className="mx-auto max-w-4xl space-y-6 p-8">
+      <Button variant="outline" asChild>
+        <Link href="/snippets">Back to all snippets</Link>
+      </Button>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-3xl">{snippet.title}</CardTitle>
+        </CardHeader>
+
+        <CardContent className="space-y-6">
+          <p className="text-sm text-muted-foreground">
+            <strong>Language:</strong> {snippet.language}
+          </p>
+
+          <p>{snippet.description}</p>
+
+          <pre className="overflow-x-auto rounded-md bg-muted p-4 text-sm">
+            <code>{snippet.code}</code>
+          </pre>
+        </CardContent>
+      </Card>
     </main>
   );
 }
