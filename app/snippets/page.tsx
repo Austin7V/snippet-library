@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SnippetFilter from "@/components/snippetFilter";
 import { getAllSnippets } from "@/lib/services/snippetsService";
 
 export default function SnippetsPage() {
@@ -8,25 +8,7 @@ export default function SnippetsPage() {
     <main>
       <h2>All Snippets</h2>
 
-      <ul>
-        {snippets.map((snippet) => (
-          <li key={snippet.id}>
-            <Link href={`/snippets/${snippet.id}`}>
-              <h3>{snippet.title}</h3>
-            </Link>
-
-            <p>
-              <strong>Language:</strong> {snippet.language}
-            </p>
-
-            <p>{snippet.description}</p>
-
-            <pre>
-              <code>{snippet.code}</code>
-            </pre>
-          </li>
-        ))}
-      </ul>
+      <SnippetFilter snippets={snippets} />
     </main>
   );
 }
