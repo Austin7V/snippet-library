@@ -2,11 +2,19 @@ import Link from "next/link";
 
 export default function HomePage() {
   return (
-    <main>
-      <h2>Code Snippert Library</h2>
-      <p>A simple app for storing and reading useful code snippets.</p>
+    <main className="p-8">
+      <h2 className="text-3xl font-bold text-red-500">Code Snippet Library</h2>
 
-      <Link href="/snippets">View all snippets</Link>
+      <p className="mt-4">
+        A simple app for storing and reading useful code snippets.
+      </p>
+
+      <Link
+        className="mt-4 inline-block text-blue-600 underline"
+        href="/snippets"
+      >
+        View all snippets
+      </Link>
     </main>
   );
 }
