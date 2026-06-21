@@ -9,7 +9,7 @@ type SnippetApiRouteProps = {
 export async function GET(request: Request, { params }: SnippetApiRouteProps) {
   const { id } = await params;
 
-  const snippet = getSnippetById(id);
+  const snippet = await getSnippetById(id);
 
   if (!snippet) {
     return Response.json({ message: "Snippet not found" }, { status: 404 });

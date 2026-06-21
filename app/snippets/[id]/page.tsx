@@ -12,7 +12,7 @@ export default async function SnippetDetailPage({
 }: SnippetDetailPageProps) {
   const { id } = await params;
 
-  const snippet = getSnippetById(id);
+  const snippet = await getSnippetById(id);
 
   if (!snippet) {
     return (

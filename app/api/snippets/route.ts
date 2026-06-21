@@ -1,7 +1,7 @@
 import { createSnippet, getAllSnippets } from "@/lib/services/snippetsService";
 
-export function GET() {
-  const snippets = getAllSnippets();
+export async function GET() {
+  const snippets = await getAllSnippets();
 
   return Response.json(snippets);
 }
@@ -9,7 +9,7 @@ export function GET() {
 export async function POST(request: Request) {
   const body = await request.json();
 
-  const newSnippet = createSnippet(
+  const newSnippet = await createSnippet(
     body.title,
     body.language,
     body.description,

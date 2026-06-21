@@ -10,7 +10,7 @@ export async function addSnippet(formData: FormData) {
   const description = formData.get("description") as string;
   const code = formData.get("code") as string;
 
-  createSnippet(title, language, description, code);
+  await createSnippet(title, language, description, code);
 
   revalidatePath("/snippets");
   redirect("/snippets");
