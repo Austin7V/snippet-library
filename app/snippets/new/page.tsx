@@ -1,23 +1,7 @@
 import Link from "next/link";
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-import { createSnippet } from "@/lib/services/snippetsService";
+import { addSnippet } from "@/app/actions";
 
 export default function NewSnippetPage() {
-  async function addSnippet(formData: FormData) {
-    "use server";
-
-    const title = formData.get("title") as string;
-    const language = formData.get("language") as string;
-    const description = formData.get("description") as string;
-    const code = formData.get("code") as string;
-
-    createSnippet(title, language, description, code);
-
-    revalidatePath("/snippets");
-    redirect("/snippets");
-  }
-
   return (
     <main>
       <Link href="/snippets">Back to all snippets</Link>
