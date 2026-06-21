@@ -39,3 +39,22 @@ export function getSnippetById(id: string): Snippet | null {
 
   return snippets.find((snippet) => snippet.id === numericId) || null;
 }
+
+export function createSnippet(
+  title: string,
+  language: string,
+  description: string,
+  code: string,
+): Snippet {
+  const newSnippet: Snippet = {
+    id: snippets.length + 1,
+    title,
+    language,
+    description,
+    code,
+  };
+
+  snippets.push(newSnippet);
+
+  return newSnippet;
+}
