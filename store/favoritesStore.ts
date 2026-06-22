@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 type FavoritesState = {
   favoriteIds: number[];
@@ -10,30 +12,55 @@ type FavoritesState = {
   isFavorite: (id: number) => boolean;
 };
 
-export const useFavoritesStore = create<FavoritesState>((set, get) => ({
-  favoriteIds: [],
+const favoritesStore = create<FavoritesState>()(
+  persist(
+    (set, get) => ({
+      favoriteIds: [],
 
-  addFavorite: (id) =>
-    set((state) => ({
-      favoriteIds: state.favoriteIds.includes(id)
-        ? state.favoriteIds
-        : [...state.favoriteIds, id],
-    })),
+      addFavorite: (id) =>
+        set((state) => ({
+          favoriteIds: state.favoriteIds.includes(id)
+            ? state.favoriteIds
+            : [...state.favoriteIds, id],
+        })),
 
-  removeFavorite: (id) =>
-    set((state) => ({
-      favoriteIds: state.favoriteIds.filter((favoriteId) => favoriteId !== id),
-    })),
+      removeFavorite: (id) =>
+        set((state) => ({
+          favoriteIds: state.favoriteIds.filter(
+            (favoriteId) => favoriteId !== id,
+          ),
+        })),
 
-  toggleFavorite: (id) => {
-    const isAlreadyFavorite = get().favoriteIds.includes(id);
+      toggleFavorite: (id) => {
+        const isAlreadyFavorite = get().favoriteIds.includes(id);
 
-    if (isAlreadyFavorite) {
-      get().removeFavorite(id);
-    } else {
-      get().addFavorite(id);
+        if (isAlreadyFavorite) {
+          get().removeFavorite(id);
+        } else {
+          get().addFavorite(id);
+        }
+      },
+
+      isFavorite: (id) => get().favoriteIds.includes(id),
+    }),
+    {
+      name: "favorite-snippets",
+      skipHydration: true,
+    },
+  ),
+);
+
+let hasRehydrated = false;
+
+export function useFavoritesStore<T>(
+  selector: (state: FavoritesState) => T,
+): T {
+  useEffect(() => {
+    if (!hasRehydrated) {
+      hasRehydrated = true;
+      favoritesStore.persist.rehydrate();
     }
-  },
+  }, []);
 
-  isFavorite: (id) => get().favoriteIds.includes(id),
-}));
+  return favoritesStore(selector);
+}
