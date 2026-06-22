@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SnippetFilter from "@/components/snippetFilter";
+import SnippetFilter from "@/components/SnippetFilter";
 import { getAllSnippets } from "@/lib/services/snippetsService";
 import { Button } from "@/components/ui/button";
 

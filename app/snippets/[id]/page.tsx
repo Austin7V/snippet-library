@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getSnippetById } from "@/lib/services/snippetsService";
 import FavoriteButton from "@/components/FavoriteButton";
+import SnippetCodeEditor from "@/components/SnippetCodeEditor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -59,9 +60,7 @@ export default async function SnippetDetailPage({
 
           <p>{snippet.description}</p>
 
-          <pre className="overflow-x-auto rounded-md bg-muted p-4 text-sm">
-            <code>{snippet.code}</code>
-          </pre>
+          <SnippetCodeEditor code={snippet.code} language={snippet.language} />
         </CardContent>
       </Card>
     </main>

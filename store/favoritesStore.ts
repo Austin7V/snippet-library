@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -12,7 +11,7 @@ type FavoritesState = {
   isFavorite: (id: number) => boolean;
 };
 
-const favoritesStore = create<FavoritesState>()(
+export const useFavoritesStore = create<FavoritesState>()(
   persist(
     (set, get) => ({
       favoriteIds: [],
@@ -49,18 +48,3 @@ const favoritesStore = create<FavoritesState>()(
     },
   ),
 );
-
-let hasRehydrated = false;
-
-export function useFavoritesStore<T>(
-  selector: (state: FavoritesState) => T,
-): T {
-  useEffect(() => {
-    if (!hasRehydrated) {
-      hasRehydrated = true;
-      favoritesStore.persist.rehydrate();
-    }
-  }, []);
-
-  return favoritesStore(selector);
-}
