@@ -2,7 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createSnippet } from "@/lib/services/snippetsService";
+import {
+  createSnippet,
+  getSnippetsByIds,
+} from "@/lib/services/snippetsService";
 
 export async function addSnippet(formData: FormData) {
   const title = formData.get("title") as string;
@@ -14,4 +17,8 @@ export async function addSnippet(formData: FormData) {
 
   revalidatePath("/snippets");
   redirect("/snippets");
+}
+
+export async function getFavoriteSnippets(ids: number[]) {
+  return getSnippetsByIds(ids);
 }

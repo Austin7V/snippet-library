@@ -42,3 +42,18 @@ export async function createSnippet(
 
   return snippets[0];
 }
+
+export async function getSnippetsByIds(ids: number[]): Promise<Snippet[]> {
+  if (ids.length === 0) {
+    return [];
+  }
+
+  const snippets = await sql<Snippet[]>`
+    SELECT id, title, language, description, code
+    FROM snippets
+    WHERE id = ANY(${ids})
+    ORDER BY id ASC
+  `;
+
+  return snippets;
+}

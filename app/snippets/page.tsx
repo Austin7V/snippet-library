@@ -8,7 +8,7 @@ export default async function SnippetsPage() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-6 p-8">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-4">
         <div>
           <h2 className="text-3xl font-bold">All Snippets</h2>
           <p className="text-muted-foreground">
@@ -16,9 +16,15 @@ export default async function SnippetsPage() {
           </p>
         </div>
 
-        <Button asChild>
-          <Link href="/snippets/new">Create new snippet</Link>
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="outline" asChild>
+            <Link href="/favorites">Favorites</Link>
+          </Button>
+
+          <Button asChild>
+            <Link href="/snippets/new">Create new snippet</Link>
+          </Button>
+        </div>
       </div>
 
       <SnippetFilter snippets={snippets} />
